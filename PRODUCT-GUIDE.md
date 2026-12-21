@@ -1,3 +1,5 @@
+<p align="center"><img src="mn8-logo.png" width="112" alt="MN8 AI logo"></p>
+
 <p align="center"><img src="invoicebridge-banner.jpg" width="100%" alt="InvoiceBridge by MN8 AI"></p>
 
 # InvoiceBridge | Product specification & first-run guide
@@ -22,7 +24,8 @@ InvoiceBridge bridges supplier documents and stock-item purchases in MYOB Accoun
 | Input | PDF, images/photos, CSV and Excel supplier invoices |
 | Integration | MYOB AccountRight, item purchase bills |
 | Extraction | Local document extraction of supplier, invoice details, SKU, quantities, price, GST and totals |
-| Review | Proposed matches and item/total exceptions for manual inspection |
+| Review | Every invoice waits for approval; inspect proposed matches and item/total exceptions |
+| Automate (Trust mode) | Eligible recognised suppliers and exact item matches can post automatically when checks pass; exceptions go to Review |
 | Mapping | Remember approved supplier-item matches |
 | Commercial offer | 7 days free (card required), then A$49/month unless cancelled |
 | Included allowance | 50 successful MYOB postings; additional postings billed separately |
@@ -89,7 +92,21 @@ Before approval, check:
 > [!CAUTION]
 > Review-mode results are sufficient for most community feedback. If testing actual posting, use only an isolated test file, then reconcile the resulting MYOB purchase bill and inventory changes. Never post these fixtures to production. If there is a suspected unintended write, wrong amount, or duplicate, stop and contact MN8 privately.
 
-## 4. Test plan
+## 4. Validate Automate (Trust mode)
+
+Review and Automate have distinct purposes. In Review, the app waits for your approval on every invoice. Automate is designed to post eligible repeat invoices automatically, while routing exceptions back to Review.
+
+In a demo or isolated test company only:
+
+1. Create and review a fictional supplier and stock mapping against the fixture.
+2. Verify the proposed bill and expected totals.
+3. Switch to Automate for a new fictional invoice with an already-approved mapping and unique invoice reference. Observe whether it posts only when all checks pass.
+4. Introduce an unfamiliar stock code or an inconsistent total; confirm the invoice is sent to Review rather than automatically posted.
+5. Compare any test purchase bill and resulting stock movements with the reference, checking for incorrect or duplicate transactions.
+
+Do not enable automated posting in a production company during community testing. If an unexpected write occurs, stop immediately and contact MN8 privately.
+
+## 5. Test plan
 
 Use the [test matrix](fixtures/test-matrix.csv) for controlled tests of extraction, unknown items, repeated mappings, pack sizes, totals, duplicate references and interrupted processing. Record the observed behaviour, even when it differs from your expectation.
 
@@ -97,7 +114,12 @@ Report what worked as well as what failed. For a report, include the build/versi
 
 Never share real invoices, company-file IDs, customer names, API keys, tokens, passwords or private logs in public Issues. Send sensitive reports to **info@mn8-ai.com.au** privately.
 
-## 5. Start evaluating
+## 6. Users versus beta testers
+
+- **Standard users:** 7-day free trial, then A$49/month unless cancelled (payment card required). The goal is to reduce manual invoice entry.
+- **Invitation-only community beta testers:** limited places with 90 days free in exchange for one constructive weekly feedback report. Testers should assess both modes in a safe test environment, document expected versus observed results and suggest improvements. Express interest via [info@mn8-ai.com.au](mailto:info@mn8-ai.com.au); selection is confirmed separately, not through the public trial. Honest feedback is required, never positive reviews.
+
+## 7. Start evaluating
 
 - [InvoiceBridge product information](https://mn8-ai.com.au/products/invoicebridge)
 - [Start a 7-day early-access trial](https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201)
