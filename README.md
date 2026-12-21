@@ -1,31 +1,94 @@
-# InvoiceBridge Community Testing
+<p align="center">
+  <img src="invoicebridge-banner.jpg" alt="InvoiceBridge: supplier invoices to MYOB AccountRight on Windows. Early access." width="100%">
+</p>
 
-**Supplier invoices → item purchase bills for MYOB AccountRight on Windows.**
+# InvoiceBridge · Community testing & product guide
 
-InvoiceBridge is an early-access desktop application from MN8 AI, Bundaberg, Australia. Its workflow prepares item purchases from supplier documents, proposes stock-code matches, flags unfamiliar items for review, and remembers approved mappings. Real production environment testing is still in progress.
+**From supplier invoices to review-ready MYOB AccountRight item purchase bills.**
 
-This repository is for independent review-mode test fixtures, expected results and technical feedback. It does not contain the proprietary application, customer documents, API credentials, or an installer.
+<p align="center">
+  <strong>MN8 AI</strong> · Windows desktop · Australian stock-based businesses · Early access
+</p>
 
-## Who this is for
+<p align="center">
+  <a href="https://mn8-ai.com.au/products/invoicebridge"><strong>Explore the product</strong></a> ·
+  <a href="PRODUCT-GUIDE.md"><strong>Product guide & walkthrough</strong></a> ·
+  <a href="https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201"><strong>Start a 7-day trial</strong></a>
+</p>
 
-- Bookkeepers and inventory operators who use MYOB AccountRight on Windows
-- Integration developers interested in supplier SKU matching, document extraction and accounting write safety
+> [!IMPORTANT]
+> Real live-environment validation is ongoing. Start in Review mode using synthetic data and an isolated MYOB test company. Never post this repository's fixtures to production.
 
-## Try the application
+## Why InvoiceBridge?
 
-[Start a 7-day InvoiceBridge early-access trial](https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201). Card required; A$49/month thereafter unless cancelled. Live environment validation is ongoing. Start in Review mode and use synthetic invoices with an isolated test company file. Confirm the extracted quantities, unit prices, codes and totals before approving anything.
+A parts supplier sends a PDF. Your team has to enter the supplier, invoice reference, every stock code, quantity, unit price and tax amount into MYOB. A mismatch could create the wrong stock movement. InvoiceBridge is designed to reduce repeated entry while making exceptions visible before posting.
 
-**Do not post test fixtures to a production MYOB file.** If a potential unintended write, duplicate, or wrong amount is detected, stop testing and contact MN8 privately.
+<img src="product-overview.png" alt="Screenshot of InvoiceBridge's product website showing its invoice workflow and example Review queue" width="100%">
 
-## Test the fixtures
+*Product website screenshot, with an illustrative Review workspace. The figures shown are examples, not customer results or trial activity.*
 
-1. Open [the synthetic invoice](fixtures/IB-DEMO-001.png) and [reference data](fixtures/IB-DEMO-001.csv).
-2. Compare the extracted fields against [the expected results](fixtures/expected-results.md). If your test system has no matching items yet, it is normal for the synthetic supplier codes to be unfamiliar; set up only a separate test environment to test repeat matches.
-3. Try other scenarios from [the test matrix](fixtures/test-matrix.csv).
-4. Open an issue with build/version, steps, expected and actual results, and **synthetic or fully redacted** examples.
+## One controlled workflow
 
-See [testing notes](TESTING.md). Do not share real invoices, company identifiers, API keys, access tokens, or personal data in public issues.
+```mermaid
+flowchart LR
+    A["01 • Add<br>PDF / photo / CSV / Excel"] --> B["02 • Read<br>Extract invoice lines locally"]
+    B --> C["03 • Match<br>Propose MYOB supplier & stock items"]
+    C --> D["04 • Review<br>Check exceptions & totals"]
+    D --> E["05 • Prepare<br>Item purchase bill"]
+    D -. approved mapping .-> F["Remember mapping"]
+    classDef ingest fill:#124559,color:#fff,stroke:#124559
+    classDef process fill:#087F8C,color:#fff,stroke:#075A63
+    classDef review fill:#E8AD45,color:#102A38,stroke:#BD8123
+    classDef output fill:#226C52,color:#fff,stroke:#164A39
+    class A ingest
+    class B,C process
+    class D review
+    class E,F output
+```
 
-InvoiceBridge is an independent MN8 AI product, not a statement of MYOB certification or endorsement.
+| Capability | What it helps you do |
+| --- | --- |
+| Document intake | Work with supplier PDFs, images, CSV and Excel files |
+| Local extraction | Read supplier details, item codes, quantities, prices and tax |
+| Supplier and inventory matching | Propose MYOB stock-code matches instead of retyping every line |
+| Review queue | Surface unfamiliar items and inconsistent data for human inspection |
+| Approved mappings | Remember reviewed supplier-code matches for later invoices |
+| Item purchase bills | Prepare stock-based purchases for MYOB AccountRight |
 
-Questions: info@mn8-ai.com.au.
+### Review before anything posts
+
+<p align="center"><img src="review-mode-preview.png" width="480" alt="Illustrative Review mode workspace showing Ready, Review and Posted status cards and an unfamiliar product awaiting approval"></p>
+
+*Illustrative workspace preview from the product site. Example counts do not represent real transactions. Review-mode testing is the recommended first step.*
+
+## Product specification
+
+| | |
+| --- | --- |
+| Product | InvoiceBridge by MN8 AI |
+| Platform | Windows desktop |
+| Accounting integration | MYOB AccountRight item purchases |
+| Intended users | Workshops, parts counters, wholesalers, inventory-heavy businesses and bookkeepers |
+| Trial | 7 days free; payment card required |
+| Launch subscription | A$49/month after trial unless cancelled; 50 successful postings included, extra postings billed separately |
+| Release status | Early access; production environment validation ongoing |
+
+## Follow the fictional invoice walkthrough
+
+<p align="center"><img src="fixtures/IB-DEMO-001.png" width="560" alt="Fictional invoice IB-DEMO-001 showing three lines and total A$36.19"></p>
+
+**Synthetic test example only; not payable.** The expected subtotal is A$32.90, example GST A$3.29, and total A$36.19.
+
+1. Read the [complete product guide and walkthrough](PRODUCT-GUIDE.md).
+2. Download the [CSV reference](fixtures/IB-DEMO-001.csv) and compare [expected results](fixtures/expected-results.md).
+3. Examine supplier, codes, quantities, unit prices, GST, totals and mappings in Review mode.
+4. Explore the [test matrix](fixtures/test-matrix.csv) and [testing notes](TESTING.md).
+5. Use Issues to report reproducible feedback with fictional or fully redacted examples. Contact info@mn8-ai.com.au privately for suspected unintended writes.
+
+## What this repository contains
+
+This is a public community evaluation kit, **not the proprietary app or its installer**. It contains documentation, product visuals, synthetic fixtures, expected results, test cases and a structured feedback form. No customer records, application source or API credentials are included.
+
+InvoiceBridge is an independent MN8 AI product. No MYOB certification or endorsement is claimed.
+
+[**Explore InvoiceBridge**](https://mn8-ai.com.au/products/invoicebridge) · [**Start an early-access trial**](https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201) · [**Open the product guide**](PRODUCT-GUIDE.md)
