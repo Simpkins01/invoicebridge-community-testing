@@ -1,7 +1,5 @@
-<p align="center"><img src="mn8-logo.png" width="112" alt="MN8 AI logo"></p>
-
 <p align="center">
-  <img src="invoicebridge-banner.jpg" alt="InvoiceBridge: supplier invoices to MYOB AccountRight on Windows. Early access." width="100%">
+  <img src="invoicebridge-banner-branded.png" alt="InvoiceBridge: supplier invoices to MYOB AccountRight on Windows. Early access." width="100%">
 </p>
 
 # InvoiceBridge · Community testing & product guide
