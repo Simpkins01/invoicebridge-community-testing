@@ -1,0 +1,7 @@
+scenario,condition,expected_or_question,safety
+T01,Unknown supplier SKU,Flag for review,Review only
+T02,Previously approved supplier mapping,Record whether subsequent invoice proposes same mapping,Review only
+T03,Same SKU but altered unit or pack size,Confirm unit conversion or flag discrepancy,Review only
+T04,Tax or freight or discount,Compare totals and line handling with reference,Review only
+T05,Same invoice reference received twice,Observe duplicate handling without making any production transactions,Isolated test file only
+T06,Network interruption,Observe safe recovery and prevent accidental repeat writes,Isolated test file only

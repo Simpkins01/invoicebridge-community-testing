@@ -1,0 +1,4 @@
+supplier_code,description,qty,unit_price_ex_gst,line_total_ex_gst
+DEMO-CLAMP-25,"Hose clamp, 25 mm",4,3.50,14.00
+DEMO-SEAL-12,"Rubber seal, 12 mm",2,5.25,10.50
+DEMO-SPACER-X,"Nylon spacer, new item",3,2.80,8.40
