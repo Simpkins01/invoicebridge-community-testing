@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="invoicebridge-banner-branded.png" alt="InvoiceBridge: supplier invoices to MYOB AccountRight on Windows. Early access." width="100%">
+  <img src="invoicebridge-banner.png" alt="InvoiceBridge: supplier invoices to MYOB AccountRight on Windows. Early access." width="100%">
 </p>
 
 # InvoiceBridge · Community testing & product guide

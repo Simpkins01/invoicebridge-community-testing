@@ -1,4 +1,4 @@
-<p align="center"><img src="invoicebridge-banner-branded.png" width="100%" alt="InvoiceBridge by MN8 AI"></p>
+<p align="center"><img src="invoicebridge-banner.png" width="100%" alt="InvoiceBridge by MN8 AI"></p>
 
 # InvoiceBridge | Product specification & first-run guide
 
