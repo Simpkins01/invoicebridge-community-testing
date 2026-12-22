@@ -2,7 +2,7 @@
 
 # InvoiceBridge | Product specification & first-run guide
 
-[← Product overview](README.md) · [Community testing notes](TESTING.md) · [Product website](https://mn8-ai.com.au/products/invoicebridge)
+[← Product overview](README.md) · [Community testing notes](TESTING.md) · [Product website](https://mn8-ai.com.au/products/invoicebridge) · [Browser demo](https://mn8-ai.com.au/products/invoicebridge#interactive-demo) · [Windows walkthrough](https://www.youtube.com/watch?v=00fiIvw8WgU)
 
 > [!IMPORTANT]
 > InvoiceBridge is in early access; production environment validation is ongoing. Use Review mode, synthetic data and an isolated MYOB test company file for these exercises. Do not post fixtures to production.
@@ -25,13 +25,15 @@ InvoiceBridge bridges supplier documents and stock-item purchases in MYOB Accoun
 | Review | Every invoice waits for approval; inspect proposed matches and item/total exceptions |
 | Automate (Trust mode) | Eligible recognised suppliers and exact item matches can post automatically when checks pass; exceptions go to Review |
 | Mapping | Remember approved supplier-item matches |
-| Commercial offer | 7 days free (card required), then A$49/month unless cancelled |
-| Included allowance | 50 successful MYOB postings; additional postings billed separately |
+| Commercial offer | 7 days free (card required), then A$49/month (GST inclusive) unless cancelled |
+| Included allowance | 50 successful MYOB postings per month, then A$0.75 (GST inclusive) per additional successful posting |
 | Status | Early access; live validation ongoing |
 
 Exact controls and capabilities may vary by build. The public repository is the evaluation kit, not the commercial installation package.
 
 ## 2. Getting ready
+
+For a quick look before installing, the browser demo is an interactive simulation with sample data. The Windows walkthrough shows the actual desktop interface with sample data. Neither is a live posting test.
 
 1. Obtain the current build from the [official InvoiceBridge product page](https://mn8-ai.com.au/products/invoicebridge) through its early-access flow.
 2. Follow the included installation and configuration instructions on a Windows PC.
@@ -114,13 +116,13 @@ Never share real invoices, company-file IDs, customer names, API keys, tokens, p
 
 ## 6. Users versus beta testers
 
-- **Standard users:** 7-day free trial, then A$49/month unless cancelled (payment card required). The goal is to reduce manual invoice entry.
+- **Standard users:** 7-day free trial (payment card required), then A$49/month (GST inclusive) unless cancelled; includes 50 successful postings per month, then A$0.75 (GST inclusive) per additional successful posting. The goal is to reduce manual invoice entry.
 - **Invitation-only community beta testers:** limited places with 90 days free in exchange for one constructive weekly feedback report. Testers should assess both modes in a safe test environment, document expected versus observed results and suggest improvements. Express interest via [info@mn8-ai.com.au](mailto:info@mn8-ai.com.au); selection is confirmed separately, not through the public trial. Honest feedback is required, never positive reviews.
 
 ## 7. Start evaluating
 
 - [InvoiceBridge product information](https://mn8-ai.com.au/products/invoicebridge)
 - [Start a 7-day early-access trial](https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201)
-- A$49/month after the trial unless cancelled (card required); 50 successful postings included, extra postings billed separately.
+- After the trial: A$49/month (GST inclusive) unless cancelled; includes 50 successful postings per month, then A$0.75 (GST inclusive) per additional successful posting.
 
 InvoiceBridge is independent of MYOB; no MYOB certification or endorsement is claimed. This guide describes intended behaviour and safe evaluation, not a guarantee that every live posting or document layout has been validated.
