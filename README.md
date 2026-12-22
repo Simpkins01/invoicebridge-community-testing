@@ -12,7 +12,9 @@
 
 <p align="center">
   <a href="https://mn8-ai.com.au/products/invoicebridge"><strong>Explore the product</strong></a> ·
-  <a href="PRODUCT-GUIDE.md"><strong>Product guide & walkthrough</strong></a> ·
+  <a href="PRODUCT-GUIDE.md"><strong>Product guide</strong></a> ·
+  <a href="https://mn8-ai.com.au/products/invoicebridge#interactive-demo"><strong>Try the browser demo</strong></a> ·
+  <a href="https://www.youtube.com/watch?v=00fiIvw8WgU"><strong>Watch the Windows walkthrough</strong></a> ·
   <a href="https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201"><strong>Start a 7-day trial</strong></a>
 </p>
 
@@ -75,7 +77,7 @@ flowchart TD
 | 🧾 Use InvoiceBridge | 🧪 Join the community beta |
 | --- | --- |
 | For businesses that want to save time entering supplier invoices. | For selected testers who want to help improve InvoiceBridge. |
-| **7-day free trial**, then A$49/month unless cancelled; card required. | **90 days free** for invited beta testers in exchange for one constructive feedback report per week. |
+| **7-day free trial** (card required), then A$49/month (GST inclusive) unless cancelled; includes 50 successful postings per month, then A$0.75 (GST inclusive) per additional successful posting. | **90 days free** for invited beta testers in exchange for one constructive feedback report per week. |
 | Configure and review safely, then evaluate automation in a test company. | Run controlled Review and Automate test cases, report reproducible bugs and suggest improvements with fictional or redacted data. |
 | [Start the normal trial](https://buy.stripe.com/5kQaEX8yi3OC52U9OF6J201) | Limited, invitation-only places. Email [info@mn8-ai.com.au](mailto:info@mn8-ai.com.au) to express interest. |
 
@@ -90,10 +92,12 @@ The beta is separate from the public trial. Participation is confirmed individua
 | Accounting integration | MYOB AccountRight item purchases |
 | Intended users | Workshops, parts counters, wholesalers, inventory-heavy businesses and bookkeepers |
 | Trial | 7 days free; payment card required |
-| Launch subscription | A$49/month after trial unless cancelled; 50 successful postings included, extra postings billed separately |
+| Launch subscription | After trial, A$49/month (GST inclusive) unless cancelled; includes 50 successful postings per month, then A$0.75 (GST inclusive) per additional successful posting. |
 | Release status | Early access; production environment validation ongoing |
 
 ## Follow the fictional invoice walkthrough
+
+The [browser demo](https://mn8-ai.com.au/products/invoicebridge#interactive-demo) simulates the workflow using sample data; it does not post to MYOB. The [Windows walkthrough](https://www.youtube.com/watch?v=00fiIvw8WgU) shows the actual early-access desktop interface with sample data.
 
 <p align="center"><img src="fixtures/IB-DEMO-001.png" width="560" alt="Fictional invoice IB-DEMO-001 showing three lines and total A$36.19"></p>
 
